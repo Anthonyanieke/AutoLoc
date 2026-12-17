@@ -8,6 +8,7 @@ import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.*;
 
 @Entity
 @Table(name = "contrat")
@@ -24,4 +25,8 @@ public class Contrat {
     private LocalDate dateSignature;
     private BigDecimal montantTotal;
     private Boolean valide;
+    @OneToMany(mappedBy = "contrat", cascade = CascadeType.ALL,
+            orphanRemoval = true, fetch = FetchType.LAZY)
+    private List<Paiement> paiements = new ArrayList<>();
+    @OneToOne(fetch = FetchType.LAZY) private Reservation reservation;
 }
